@@ -27,22 +27,32 @@ const initialFriends = [
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [friends, setFriends] = useState(initialFriends);
+  const [selectItem, setSelectItem] = useState("");
+  const [expense, setExpense] = useState("");
 
+  console.log(close);
   const friendAdd = (newItem) => {
-    
-    setFriends((friends) => [ newItem,...friends]);
+    setFriends((friends) => [newItem, ...friends]);
+  };
+
+  const handlerSelect = (id) => {
+    setSelectItem(friends.find((item) => item.id === id));
   };
 
   return (
     <div className="app">
       <div className="sidebar">
-        <FriendList friends={friends} />
+        <FriendList friends={friends} handlerSelect={handlerSelect} />
         <FormAddFriend isOpen={isOpen} friendAdd={friendAdd} />
         <Button isOpen={isOpen} setIsOpen={setIsOpen}>
           {isOpen ? "Close" : "Add friend"}
         </Button>
       </div>
-      <FormSplitBill />
+      <FormSplitBill
+        selectItem={selectItem}
+        expense={expense}
+        setExpense={setExpense}
+      />
     </div>
   );
 };

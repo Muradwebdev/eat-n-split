@@ -1,7 +1,8 @@
 import Button from "./Button";
 
-function Friend({ friend }) {
-  const { name, image, balance } = friend;
+function Friend({ friend, handlerSelect }) {
+  const { id, name, image, balance } = friend;
+
   return (
     <li>
       <img src={image} alt={name} />
@@ -17,7 +18,12 @@ function Friend({ friend }) {
         </p>
       )}
       {balance === 0 && <p>You and {name} are even</p>}
-      <Button>Select</Button>
+      <Button
+        handlerSelect={handlerSelect}
+        id={id}
+      >
+        Select
+      </Button>
     </li>
   );
 }
