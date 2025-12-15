@@ -1,12 +1,6 @@
 import Friend from "./Friend";
 
-const FriendList = ({
-  friends,
-  handlerSelect,
-  close,
-  setClose,
-  hiddenToogle
-}) => {
+const FriendList = ({ friends, handlerSelect, selectedFriendId }) => {
   return (
     <div>
       <ul>
@@ -16,9 +10,7 @@ const FriendList = ({
               friend={friend}
               key={friend.id}
               handlerSelect={handlerSelect}
-              setClose={setClose}
-              close={close}
-              hiddenToogle={hiddenToogle}
+              isSelected={selectedFriendId === friend.id}
             />
           ))}
       </ul>

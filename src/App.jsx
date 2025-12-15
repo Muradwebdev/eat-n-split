@@ -26,23 +26,41 @@ const initialFriends = [
 ];
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [friends, setFriends] = useState(initialFriends);
-  const [selectItem, setSelectItem] = useState("");
-  const [expense, setExpense] = useState("");
 
-  console.log(close);
+  const [friends, setFriends] = useState(initialFriends);
+
+  const [selectedFriendId, setSelectedFriendId] = useState(null);
+  const [selectItem, setSelectItem] = useState(null);
+
   const friendAdd = (newItem) => {
     setFriends((friends) => [newItem, ...friends]);
   };
 
   const handlerSelect = (id) => {
-    setSelectItem(friends.find((item) => item.id === id));
+    setSelectedFriendId((prevId) => (prevId === id ? null : id));
+
+    setSelectItem((prevItem) =>
+      prevItem?.id === id ? null : friends.find((item) => item.id === id)
+    );
   };
+  function handleSplitBill(value) {
+    setFriends((friends) =>
+      friends.map((friend) =>
+        friend.id === selectedFriendId
+          ? { ...friend, balance: friend.balance + value }
+          : friend
+      )
+    );
+  }
 
   return (
     <div className="app">
       <div className="sidebar">
-        <FriendList friends={friends} handlerSelect={handlerSelect} />
+        <FriendList
+          friends={friends}
+          handlerSelect={handlerSelect}
+          selectedFriendId={selectedFriendId}
+        />
         <FormAddFriend isOpen={isOpen} friendAdd={friendAdd} />
         <Button isOpen={isOpen} setIsOpen={setIsOpen}>
           {isOpen ? "Close" : "Add friend"}
@@ -50,8 +68,7 @@ const App = () => {
       </div>
       <FormSplitBill
         selectItem={selectItem}
-        expense={expense}
-        setExpense={setExpense}
+        handleSplitBill={handleSplitBill}
       />
     </div>
   );
